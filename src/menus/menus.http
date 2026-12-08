@@ -1,0 +1,34 @@
+@baseUrl = http://localhost:6767/v1
+@menuId = 1
+
+### GET menus
+GET {{baseUrl}}/menus
+
+### GET menus filtered by shop and max price
+GET {{baseUrl}}/menus?shop=Thai%20Delight&maxPrice=120
+
+### GET menu by ID
+GET {{baseUrl}}/menus/{{menuId}}
+
+### POST create a menu
+POST {{baseUrl}}/menus
+Content-Type: application/json
+
+{
+  "name": "Green Curry",
+  "category": "rice",
+  "price": 120,
+  "spicyLevel": 3
+}
+
+### PATCH update a menu
+PATCH {{baseUrl}}/menus/{{menuId}}
+Content-Type: application/json
+
+{
+  "name": "Updated Menu",
+  "price": 130
+}
+
+### DELETE a menu
+DELETE {{baseUrl}}/menus/{{menuId}}
