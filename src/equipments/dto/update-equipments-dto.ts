@@ -1,7 +1,1 @@
-export class UpdateEquipmentDto {
-    name?: string
-    type?: string
-    status?: string
-    pricePerDay?: number
-    year?: number
-}
+export type { UpdateEquipmentDto } from '../schemas/equipments.schema.js';

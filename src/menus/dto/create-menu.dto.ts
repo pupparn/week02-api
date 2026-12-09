@@ -1,6 +1,1 @@
-export class CreateMenuDto {
-    name: string;
-    category: string;
-    price: number;
-    spicyLevel: number;
-}
+export type { CreateMenuDto } from '../schemas/menus.schema.js';

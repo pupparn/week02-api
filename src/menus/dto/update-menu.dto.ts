@@ -1,6 +1,1 @@
-export class UpdateMenuDto{
-    name ?: string;
-    category ?: string;
-    price ?: number;
-    spicyLevel ?: number;
-}
+export type { UpdateMenuDto } from '../schemas/menus.schema.js';
