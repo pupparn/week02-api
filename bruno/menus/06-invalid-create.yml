@@ -1,0 +1,35 @@
+info:
+  name: "Reject missing name and out of range price"
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/menus"
+  body:
+    type: json
+    data: |-
+      {
+        "shop": "Test Cafe",
+        "category": "drink",
+        "maxPrice": 9,
+        "spicyLevel": 0
+      }
+  auth: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("returns 400 with both invalid fields", function() {
+          expect(res.status).to.equal(400);
+          const errors = JSON.stringify(res.body.message);
+          expect(errors).to.contain("name");
+          expect(errors).to.contain("maxPrice");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

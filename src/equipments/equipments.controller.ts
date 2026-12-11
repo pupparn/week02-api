@@ -32,7 +32,7 @@ export class EquipmentsController {
     query: QueryEquipmentsDto,
   ) {
     return this.equipmentsService.findAll(
-      query.type,
+      query.category,
       query.status,
       query.page,
       query.limit,

@@ -34,7 +34,7 @@ export class MenusController {
     @Query(new ZodValidationPipe(QueryMenusSchema)) query: QueryMenusDto,
   ) {
     return this.menusService.findAll(
-      query.shop,
+      query.category,
       query.maxPrice,
       query.page,
       query.limit,

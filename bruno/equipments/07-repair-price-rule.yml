@@ -1,0 +1,34 @@
+info:
+  name: "Reject repair equipment with rental price"
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v1/equipments"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Camera Repair Test",
+        "category": "camera",
+        "status": "repair",
+        "pricePerDay": 100,
+        "year": 2564
+      }
+  auth: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("returns 400 for repair price rule", function() {
+          expect(res.status).to.equal(400);
+          expect(JSON.stringify(res.body.message)).to.contain("pricePerDay");
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

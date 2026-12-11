@@ -1,0 +1,25 @@
+info:
+  name: "Delete created equipment"
+  type: http
+  seq: 10
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/v1/equipments/{{createdEquipmentId}}"
+  body:
+    type: none
+  auth: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("deletes the created equipment", function() {
+          expect(res.status).to.equal(200);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

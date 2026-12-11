@@ -1,0 +1,25 @@
+info:
+  name: "Delete created booking"
+  type: http
+  seq: 11
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/v1/bookings/{{createdBookingId}}"
+  body:
+    type: none
+  auth: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("deletes the created booking", function() {
+          expect(res.status).to.equal(204);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

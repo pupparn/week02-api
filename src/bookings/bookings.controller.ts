@@ -31,7 +31,7 @@ export class BookingsController {
   findAll(
     @Query(new ZodValidationPipe(QueryBookingsSchema)) query: QueryBookingsDto,
   ) {
-    return { data: this.bookingsService.findAll(query.room, query.date) };
+    return this.bookingsService.findAll(query.room, query.date, query.page, query.limit);
   }
 
   @Get('search')

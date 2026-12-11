@@ -1,4 +1,4 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
 import { equipment, equipments } from './equipments.data.js';
 
 @Injectable()
@@ -6,11 +6,11 @@ export class EquipmentsService {
     private items = [...equipments];
     nextId = this.items.length + 1;
 
-    findAll(type: string | undefined, status: string | undefined, page: number, limit: number) {
+    findAll(category: string | undefined, status: string | undefined, page: number, limit: number) {
         const filtered = this.items.filter((e) => {
-            const typeMatches = !type || e.type === type;
+            const categoryMatches = !category || e.category === category;
             const statusMatches = !status || e.status === status;
-            return typeMatches && statusMatches;
+            return categoryMatches && statusMatches;
         });
         const start = (page - 1) * limit;
 
@@ -47,6 +47,9 @@ export class EquipmentsService {
     }
 
     create(input: Omit<equipment, 'id'>): equipment {
+        if (input.status === 'repair' && input.pricePerDay !== 0) {
+            throw new BadRequestException('อุปกรณ์ที่กำลังซ่อมต้องมี pricePerDay เท่ากับ 0');
+        }
         const newEquipment: equipment = { id: this.nextId++, ...input };
         this.items.push(newEquipment);
         return newEquipment;
@@ -57,7 +60,11 @@ export class EquipmentsService {
         if (index === -1) {
             throw new NotFoundException(`ไม่พบอุปกรณ์รหัส ${id}`);
         }
-        this.items[index] = { ...this.items[index], ...input };
+        const updated = { ...this.items[index], ...input };
+        if (updated.status === 'repair' && updated.pricePerDay !== 0) {
+            throw new BadRequestException('อุปกรณ์ที่กำลังซ่อมต้องมี pricePerDay เท่ากับ 0');
+        }
+        this.items[index] = updated;
         return this.items[index];
     }
 

@@ -1,0 +1,25 @@
+info:
+  name: "Reject blank search term"
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{baseUrl}}/v1/equipments/search?q=%20%20"
+  body:
+    type: none
+  auth: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("returns 400 for a blank search term", function() {
+          expect(res.status).to.equal(400);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

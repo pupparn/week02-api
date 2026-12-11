@@ -1,0 +1,31 @@
+info:
+  name: "Update created booking"
+  type: http
+  seq: 10
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/bookings/{{createdBookingId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "startHour": 13
+      }
+  auth: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("updates booking while keeping end time valid", function() {
+          expect(res.status).to.equal(200);
+          expect(res.body.startHour).to.equal(13);
+          expect(res.body.startHour + res.body.hours).to.be.at.most(20);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

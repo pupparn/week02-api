@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-export const EquipmentTypeSchema = z.enum([
+export const EquipmentCategorySchema = z.enum([
   'camera',
   'laptop',
   'sensor',
@@ -12,24 +12,28 @@ export const EquipmentStatusSchema = z.enum([
   'repair',
 ]);
 
-export const CreateEquipmentSchema = z
-  .object({
-    name: z.string().trim().min(1).max(100),
-    type: EquipmentTypeSchema,
+const EquipmentFieldsSchema = z.object({
+    name: z.string().trim().min(1).max(120),
+    category: EquipmentCategorySchema,
     status: EquipmentStatusSchema,
-    pricePerDay: z.number().int().min(0).max(10000),
+    pricePerDay: z.number().int().min(0).max(5000),
     year: z.number().int().min(2550).max(2569),
-  })
-  .strict();
+  }).strict();
 
-export const UpdateEquipmentSchema = CreateEquipmentSchema.partial()
-  .strict()
+export const CreateEquipmentSchema = EquipmentFieldsSchema.refine((data) => data.status !== 'repair' || data.pricePerDay === 0, {
+    message: 'อุปกรณ์ที่กำลังซ่อมต้องมี pricePerDay เท่ากับ 0',
+    path: ['pricePerDay'],
+  });
+
+export const UpdateEquipmentSchema = EquipmentFieldsSchema.partial()
   .refine((data) => Object.keys(data).length > 0, {
     message: 'ต้องระบุข้อมูลที่ต้องการแก้ไขอย่างน้อย 1 เขตข้อมูล',
   });
+// Cross-field validation for PATCH requests is completed against the existing
+// record in the service, since either field may be omitted from a partial body.
 
 export const QueryEquipmentsSchema = z.object({
-  type: EquipmentTypeSchema.optional(),
+  category: EquipmentCategorySchema.optional(),
   status: EquipmentStatusSchema.optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(50).default(10),

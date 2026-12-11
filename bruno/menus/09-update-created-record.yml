@@ -1,0 +1,30 @@
+info:
+  name: "Update created menu"
+  type: http
+  seq: 9
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/v1/menus/{{createdMenuId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "maxPrice": 50
+      }
+  auth: none
+
+runtime:
+  scripts:
+    - type: tests
+      code: |-
+        test("updates the created menu", function() {
+          expect(res.status).to.equal(200);
+          expect(res.body.maxPrice).to.equal(50);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

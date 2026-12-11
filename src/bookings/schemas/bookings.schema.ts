@@ -13,8 +13,7 @@ const BookingDateSchema = z.string().refine((value) => {
   );
 }, 'date ต้องอยู่ในรูปแบบ YYYY-MM-DD และเป็นวันที่ที่ถูกต้อง');
 
-export const CreateBookingSchema = z
-  .object({
+const BookingFieldsSchema = z.object({
     room: BookingRoomSchema,
     bookedBy: z
       .string()
@@ -24,18 +23,24 @@ export const CreateBookingSchema = z
     date: BookingDateSchema,
     startHour: z.number().int('startHour ต้องเป็นจำนวนเต็ม').min(8).max(18),
     hours: z.number().int('hours ต้องเป็นจำนวนเต็ม').min(1).max(4),
-  })
-  .strict();
+}).strict();
 
-export const UpdateBookingSchema = CreateBookingSchema.partial()
-  .strict()
+export const CreateBookingSchema = BookingFieldsSchema.refine((booking) => booking.startHour + booking.hours <= 20, {
+    message: 'เวลาสิ้นสุดการจองต้องไม่เกิน 20 นาฬิกา',
+    path: ['hours'],
+  });
+
+export const UpdateBookingSchema = BookingFieldsSchema.partial()
   .refine((data) => Object.keys(data).length > 0, {
     message: 'ต้องระบุข้อมูลที่ต้องการแก้ไขอย่างน้อย 1 เขตข้อมูล',
   });
+// PATCH must validate the merged startHour/hours pair in the service.
 
 export const QueryBookingsSchema = z.object({
   room: BookingRoomSchema.optional(),
   date: BookingDateSchema.optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(50).default(10),
 });
 
 export const SearchBookingsSchema = z.object({
