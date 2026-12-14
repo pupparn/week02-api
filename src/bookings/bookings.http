@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:6767/v1
+@bookingId = 1
+
+### GET all bookings
+GET {{baseUrl}}/bookings
+
+### GET bookings filtered by room and date
+GET {{baseUrl}}/bookings?room=R301&date=2026-12-20
+
+### GET booking by ID
+GET {{baseUrl}}/bookings/{{bookingId}}
+
+### POST create a booking
+POST {{baseUrl}}/bookings
+Content-Type: application/json
+
+{
+  "room": "R301",
+  "bookedBy": "Alex Example",
+  "date": "2026-12-20",
+  "startHour": 9,
+  "hours": 2
+}
+
+### PATCH update a booking
+PATCH {{baseUrl}}/bookings/{{bookingId}}
+Content-Type: application/json
+
+{
+  "startHour": 10,
+  "hours": 3
+}
+
+### DELETE a booking
+DELETE {{baseUrl}}/bookings/{{bookingId}}

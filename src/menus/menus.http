@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:6767/v1
+@menuId = 1
+
+### GET menus
+GET {{baseUrl}}/menus
+
+### GET menus filtered by category
+GET {{baseUrl}}/menus?category=noodle
+
+### GET menu by ID
+GET {{baseUrl}}/menus/{{menuId}}
+
+### POST create a menu
+POST {{baseUrl}}/menus
+Content-Type: application/json
+
+{
+  "name": "Pad Thai",
+  "sku": "MENU-011",
+  "category": "noodle",
+  "price": 120,
+  "spicyLevel": 3
+}
+
+### PATCH update a menu
+PATCH {{baseUrl}}/menus/{{menuId}}
+Content-Type: application/json
+
+{
+  "price": 130,
+  "spicyLevel": 2
+}
+
+### DELETE a menu
+DELETE {{baseUrl}}/menus/{{menuId}}

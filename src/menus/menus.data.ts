@@ -1,9 +1,9 @@
-export type menu = {
+export type Menu = {
     id: number;
     name: string;
-    shop: string;
+    sku: string;
     category: string;
-    maxPrice: number;
+    price: number;
     spicyLevel: number;
 }
 
@@ -11,85 +11,85 @@ export type menu = {
 //price = 10-500
 //spicyLevel = 0-5
 
-export const menus: menu[] = [
+export const menus: Menu[] = [
     {
         id: 1,
         name: 'Pad Thai',
-        shop: 'Thai Delight',
+        sku: 'MENU-001',
         category: 'noodle',
-        maxPrice: 100,
+        price: 100,
         spicyLevel: 3
     },
     {
         id: 2,
         name: 'Fried Rice',
-        shop: 'Thai Delight',
+        sku: 'MENU-002',
         category: 'rice',
-        maxPrice: 80,
+        price: 80,
         spicyLevel: 2
     },
     {
         id: 3,
         name: 'Green Curry',
-        shop: 'Thai Delight',
+        sku: 'MENU-003',
         category: 'rice',
-        maxPrice: 120,
+        price: 120,
         spicyLevel: 4
     },
     {
         id: 4,
         name: 'Tom Yum Soup',
-        shop: 'Thai Delight',
+        sku: 'MENU-004',
         category: 'soup',
-        maxPrice: 90,
+        price: 90,
         spicyLevel: 5
     },
     {
         id: 5,
         name: 'Mango Sticky Rice',
-        shop: 'Thai Delight',
+        sku: 'MENU-005',
         category: 'dessert',
-        maxPrice: 70,
+        price: 70,
         spicyLevel: 0
     },
     {
         id: 6,
         name: 'Thai Iced Tea',
-        shop: 'Inthanin',
+        sku: 'MENU-006',
         category: 'drink',
-        maxPrice: 50,
+        price: 50,
         spicyLevel: 0
     },
     {
         id: 7,
         name: 'Som Tum',
-        shop: 'Som Tum Shop',
+        sku: 'MENU-007',
         category: 'rice',
-        maxPrice: 60,
+        price: 60,
         spicyLevel: 4
     },
     {
         id: 8,
         name: 'Massaman Curry',
-        shop: 'Thai Delight',
+        sku: 'MENU-008',
         category: 'rice',
-        maxPrice: 110,
+        price: 110,
         spicyLevel: 2
     },
     {
         id: 9,
         name: 'Pad See Ew',
-        shop: 'Rod Tang',
+        sku: 'MENU-009',
         category: 'noodle',
-        maxPrice: 90,
+        price: 90,
         spicyLevel: 3
     },
     {
         id: 10,
         name: 'Thai Spring Rolls',
-        shop: 'Rod Tang',
+        sku: 'MENU-010',
         category: 'noodle',
-        maxPrice: 70,
+        price: 70,
         spicyLevel: 1
     }
 ]

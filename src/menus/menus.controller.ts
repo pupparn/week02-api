@@ -3,8 +3,8 @@ import {
   Controller,
   Delete,
   Get,
+  HttpCode,
   Param,
-  ParseIntPipe,
   Patch,
   Post,
   Query,
@@ -13,9 +13,11 @@ import { ZodValidationPipe } from '../common/pipes/zod-validations.pipe.js';
 import { MenusService } from './menus.service.js';
 import {
   CreateMenuSchema,
+  MenuIdSchema,
   QueryMenusSchema,
   UpdateMenuSchema,
   type CreateMenuDto,
+  type MenuIdDto,
   type QueryMenusDto,
   type UpdateMenuDto,
 } from './schemas/menus.schema.js';
@@ -35,27 +37,27 @@ export class MenusController {
   ) {
     return this.menusService.findAll(
       query.category,
-      query.maxPrice,
       query.page,
       query.limit,
     );
   }
 
   @Get(':id')
-  findOne(@Param('id', ParseIntPipe) id: number) {
+  findOne(@Param(new ZodValidationPipe(MenuIdSchema)) { id }: MenuIdDto) {
     return this.menusService.findOne(id);
   }
 
   @Patch(':id')
   update(
-    @Param('id', ParseIntPipe) id: number,
+    @Param(new ZodValidationPipe(MenuIdSchema)) { id }: MenuIdDto,
     @Body(new ZodValidationPipe(UpdateMenuSchema)) dto: UpdateMenuDto,
   ) {
     return this.menusService.update(id, dto);
   }
 
   @Delete(':id')
-  remove(@Param('id', ParseIntPipe) id: number) {
-    return this.menusService.remove(id);
+  @HttpCode(204)
+  async remove(@Param(new ZodValidationPipe(MenuIdSchema)) { id }: MenuIdDto): Promise<void> {
+    await this.menusService.remove(id);
   }
 }

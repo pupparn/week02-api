@@ -1,0 +1,35 @@
+@baseUrl = http://localhost:6767/v1
+@equipmentId = 1
+
+### GET equipments
+GET {{baseUrl}}/equipments
+
+### GET equipments filtered by category and status
+GET {{baseUrl}}/equipments?category=camera&status=available
+
+### GET equipment by ID
+GET {{baseUrl}}/equipments/{{equipmentId}}
+
+### POST create an equipment
+POST {{baseUrl}}/equipments
+Content-Type: application/json
+
+{
+  "name": "Camera D",
+  "category": "camera",
+  "status": "available",
+  "pricePerDay": 600,
+  "year": 2568
+}
+
+### PATCH update an equipment
+PATCH {{baseUrl}}/equipments/{{equipmentId}}
+Content-Type: application/json
+
+{
+  "status": "borrowed",
+  "pricePerDay": 650
+}
+
+### DELETE an equipment
+DELETE {{baseUrl}}/equipments/{{equipmentId}}
