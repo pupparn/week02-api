@@ -2,13 +2,13 @@
 @menuId = 1
 
 ### GET menus
-GET {{baseUrl}}/menus
+GET {{baseUrl}}/menus?limit=11
 
 ### GET menus filtered by category
 GET {{baseUrl}}/menus?category=noodle
 
 ### GET menu by ID
-GET {{baseUrl}}/menus/{{menuId}}
+GET {{baseUrl}}/menus/2
 
 ### POST create a menu
 POST {{baseUrl}}/menus

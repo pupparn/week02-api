@@ -9,7 +9,17 @@ export class PrismaService extends PrismaClient
   constructor() {
     const url = process.env.DATABASE_URL;
     if (!url) throw new Error('ต้องกำหนด DATABASE_URL');
-    super({ adapter: new PrismaMariaDb(url) });
+    const databaseUrl = new URL(url);
+    super({
+      adapter: new PrismaMariaDb({
+        host: databaseUrl.hostname,
+        port: Number(databaseUrl.port || 3306),
+        user: decodeURIComponent(databaseUrl.username),
+        password: decodeURIComponent(databaseUrl.password),
+        database: decodeURIComponent(databaseUrl.pathname.slice(1)),
+        allowPublicKeyRetrieval: true,
+      }),
+    });
   }
  
   async onModuleInit() {

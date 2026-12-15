@@ -22,20 +22,18 @@ export class MenusService {
 
   async findAll(category: string | undefined, page: number, limit: number) {
     const where = category ? { category } : {};
-    return this.prisma.$transaction(async (tx) => {
-      const total = await tx.menu.count({ where });
-      const totalPages = Math.ceil(total / limit);
-      const data = page > totalPages ? [] : await tx.menu.findMany({
-        where,
-        skip: (page - 1) * limit,
-        take: limit,
-        orderBy: { id: 'asc' },
-      });
-      return {
-        data: data.map((menu) => this.toResponse(menu)),
-        meta: { page, limit, total, totalPages },
-      };
+    const total = await this.prisma.menu.count({ where });
+    const totalPages = Math.ceil(total / limit);
+    const data = page > totalPages ? [] : await this.prisma.menu.findMany({
+      where,
+      skip: (page - 1) * limit,
+      take: limit,
+      orderBy: { id: 'asc' },
     });
+    return {
+      data: data.map((menu) => this.toResponse(menu)),
+      meta: { page, limit, total, totalPages },
+    };
   }
 
   async findOne(id: number) {
